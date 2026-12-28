@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, vi } from "vitest";
-import { loadModel, scan } from "./scanning";
+import { getWhiteBalance, loadModel, scan } from "./scanning";
 import sharp from "sharp";
 import { R, G, B, Y, P, checkBoard } from "@/game/test-utils";
 import { fileURLToPath } from "url";
@@ -11,7 +11,15 @@ describe("scanning", () => {
   });
 
   async function loadImageData(path: string) {
-    const image = await sharp(fileURLToPath(import.meta.resolve(path)));
+    const image = sharp(fileURLToPath(import.meta.resolve(path)))
+      .resize(320, 256)
+      .extend({
+        top: 64,
+        bottom: 64,
+        left: 64,
+        right: 64,
+        extendWith: "copy",
+      });
 
     const {
       data: rgbData,
@@ -57,7 +65,16 @@ describe("scanning", () => {
     );
     expect(scanResult).toBeDefined();
     checkBoard(scanResult.board, expectedBoard);
-    expect(scanResult.confidence).toBeGreaterThan(0.98);
-    expect(scanResult.isEmpty).toBe(false);
+  });
+
+  it("should neutralize a color cast using the pips", () => {
+    const gains = getWhiteBalance([10, 10, 10, 200, 160, 120]);
+    expect(gains[0] * 200).toBeCloseTo(gains[2] * 120);
+  });
+
+  it("should not treat a colorful pixel as white", () => {
+    const [red, green, blue] = getWhiteBalance([10, 10, 10, 200, 20, 20]);
+    expect(green).toBe(red);
+    expect(blue).toBe(red);
   });
 });

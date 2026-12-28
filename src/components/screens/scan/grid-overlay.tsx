@@ -12,16 +12,16 @@ export function GridOverlay({
   videoHeight: number;
   gridCoordinates: GridCoordinates;
 }) {
-  const lineProps = {
-    stroke: "rgba(255, 255, 255, 0.7)",
-    strokeWidth: 2,
-  };
-
   const rectProps = {
     fill: "rgba(0, 0, 0, 0.7)",
   };
 
   const { left, right, top, bottom, cellSize } = gridCoordinates;
+
+  const lineProps = {
+    stroke: "rgba(255, 255, 255, 0.7)",
+    strokeWidth: cellSize / 40,
+  };
 
   return (
     <svg

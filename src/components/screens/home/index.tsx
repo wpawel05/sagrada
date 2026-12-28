@@ -11,6 +11,7 @@ import {
   UnplugIcon,
 } from "lucide-react";
 import { SettingsFooter } from "@/components/settings/settings-footer";
+import { JoinRoomForm } from "./join-room-form";
 import { FeatureHighlight } from "./feature-highlight";
 import { Trans, useTranslation } from "react-i18next";
 import { useGameStore } from "@/stores/game";
@@ -86,6 +87,8 @@ export function Home() {
           <Link to="/{-$locale}/objectives">{t("getStarted")}</Link>
         </Button>
       </Actions>
+
+      <JoinRoomForm />
 
       <footer className="text-center">
         <SettingsFooter />

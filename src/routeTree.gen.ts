@@ -13,6 +13,7 @@ import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$local
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
 import { Route as Char123LocaleChar125ObjectivesRouteImport } from './routes/{-$locale}/objectives'
 import { Route as Char123LocaleChar125LeaderboardRouteImport } from './routes/{-$locale}/leaderboard'
+import { Route as Char123LocaleChar125RoomCodeRouteImport } from './routes/{-$locale}/room.$code'
 import { Route as Char123LocaleChar125PlayerIdRouteImport } from './routes/{-$locale}/player.$id'
 import { Route as Char123LocaleChar125PlayerIdTokensRouteImport } from './routes/{-$locale}/player.$id.tokens'
 import { Route as Char123LocaleChar125PlayerIdScoreRouteImport } from './routes/{-$locale}/player.$id.score'
@@ -43,6 +44,12 @@ const Char123LocaleChar125LeaderboardRoute =
   Char123LocaleChar125LeaderboardRouteImport.update({
     id: '/leaderboard',
     path: '/leaderboard',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125RoomCodeRoute =
+  Char123LocaleChar125RoomCodeRouteImport.update({
+    id: '/room/$code',
+    path: '/room/$code',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
 const Char123LocaleChar125PlayerIdRoute =
@@ -94,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/objectives': typeof Char123LocaleChar125ObjectivesRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/player/$id': typeof Char123LocaleChar125PlayerIdRouteWithChildren
+  '/{-$locale}/room/$code': typeof Char123LocaleChar125RoomCodeRoute
   '/{-$locale}/player/$id/objective': typeof Char123LocaleChar125PlayerIdObjectiveRoute
   '/{-$locale}/player/$id/review': typeof Char123LocaleChar125PlayerIdReviewRoute
   '/{-$locale}/player/$id/rules': typeof Char123LocaleChar125PlayerIdRulesRoute
@@ -106,6 +114,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/objectives': typeof Char123LocaleChar125ObjectivesRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/player/$id': typeof Char123LocaleChar125PlayerIdRouteWithChildren
+  '/{-$locale}/room/$code': typeof Char123LocaleChar125RoomCodeRoute
   '/{-$locale}/player/$id/objective': typeof Char123LocaleChar125PlayerIdObjectiveRoute
   '/{-$locale}/player/$id/review': typeof Char123LocaleChar125PlayerIdReviewRoute
   '/{-$locale}/player/$id/rules': typeof Char123LocaleChar125PlayerIdRulesRoute
@@ -120,6 +129,7 @@ export interface FileRoutesById {
   '/{-$locale}/objectives': typeof Char123LocaleChar125ObjectivesRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/player/$id': typeof Char123LocaleChar125PlayerIdRouteWithChildren
+  '/{-$locale}/room/$code': typeof Char123LocaleChar125RoomCodeRoute
   '/{-$locale}/player/$id/objective': typeof Char123LocaleChar125PlayerIdObjectiveRoute
   '/{-$locale}/player/$id/review': typeof Char123LocaleChar125PlayerIdReviewRoute
   '/{-$locale}/player/$id/rules': typeof Char123LocaleChar125PlayerIdRulesRoute
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/objectives'
     | '/{-$locale}/'
     | '/{-$locale}/player/$id'
+    | '/{-$locale}/room/$code'
     | '/{-$locale}/player/$id/objective'
     | '/{-$locale}/player/$id/review'
     | '/{-$locale}/player/$id/rules'
@@ -147,6 +158,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/objectives'
     | '/{-$locale}'
     | '/{-$locale}/player/$id'
+    | '/{-$locale}/room/$code'
     | '/{-$locale}/player/$id/objective'
     | '/{-$locale}/player/$id/review'
     | '/{-$locale}/player/$id/rules'
@@ -160,6 +172,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/objectives'
     | '/{-$locale}/'
     | '/{-$locale}/player/$id'
+    | '/{-$locale}/room/$code'
     | '/{-$locale}/player/$id/objective'
     | '/{-$locale}/player/$id/review'
     | '/{-$locale}/player/$id/rules'
@@ -200,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/leaderboard'
       fullPath: '/{-$locale}/leaderboard'
       preLoaderRoute: typeof Char123LocaleChar125LeaderboardRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/room/$code': {
+      id: '/{-$locale}/room/$code'
+      path: '/room/$code'
+      fullPath: '/{-$locale}/room/$code'
+      preLoaderRoute: typeof Char123LocaleChar125RoomCodeRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
     '/{-$locale}/player/$id': {
@@ -289,6 +309,7 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125ObjectivesRoute: typeof Char123LocaleChar125ObjectivesRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
   Char123LocaleChar125PlayerIdRoute: typeof Char123LocaleChar125PlayerIdRouteWithChildren
+  Char123LocaleChar125RoomCodeRoute: typeof Char123LocaleChar125RoomCodeRoute
 }
 
 const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChildren =
@@ -298,6 +319,7 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
     Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
     Char123LocaleChar125PlayerIdRoute:
       Char123LocaleChar125PlayerIdRouteWithChildren,
+    Char123LocaleChar125RoomCodeRoute: Char123LocaleChar125RoomCodeRoute,
   }
 
 const Char123LocaleChar125RouteRouteWithChildren =

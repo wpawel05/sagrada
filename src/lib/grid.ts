@@ -1,5 +1,9 @@
 import { NUM_COLUMNS, NUM_ROWS } from "@/game/types";
 
+const PREVIEW_ASPECT_RATIO = 5 / 4;
+// Makes users hold the phone higher, so that fewer sides of the dice are visible
+export const PREVIEW_ZOOM = 1.6;
+
 export type GridCoordinates = {
   left: number;
   right: number;
@@ -14,11 +18,14 @@ export const getGridCoordinates = (
   videoWidth: number,
   videoHeight: number,
 ): GridCoordinates => {
-  const margin = Math.round(0.1 * videoWidth);
-  const left = margin;
-  const width = videoWidth - 2 * margin;
+  // The preview crops the video to 5:4
+  const visibleWidth = Math.min(videoWidth, videoHeight * PREVIEW_ASPECT_RATIO);
+  const cellSize = Math.round(
+    (0.8 * visibleWidth) / PREVIEW_ZOOM / NUM_COLUMNS,
+  );
+  const width = cellSize * NUM_COLUMNS;
+  const left = (videoWidth - width) / 2;
   const right = left + width;
-  const cellSize = Math.round(width / NUM_COLUMNS);
   const height = cellSize * NUM_ROWS;
   const top = (videoHeight - height) / 2;
   const bottom = top + height;

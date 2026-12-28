@@ -4,7 +4,9 @@
 >
 > Changes in this version:
 > - private objectives score 3 points per die of the given color, as in Sagrada Remastered (the original sums the die values),
-> - the board is scanned only when you press the shutter button, instead of automatically.
+> - the board is scanned only when you press the shutter button, instead of automatically,
+> - recognition tolerates imprecise framing and corrects the white balance,
+> - players can share a live leaderboard between phones by joining a room with a code.
 
 ## About
 
@@ -31,6 +33,8 @@ If you'd like to check how scanning works, but don't have the real game, you can
 npm install
 npm run dev
 ```
+
+Shared rooms need the API running in another terminal (after `npm run build`): `npm run dev:api`.
 
 ## Deployment (Cloudflare Workers)
 

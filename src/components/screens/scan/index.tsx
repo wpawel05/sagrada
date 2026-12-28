@@ -9,8 +9,9 @@ import { ShutterButton } from "./shutter-button";
 import { useCallback, useRef, useState, useEffect } from "react";
 import type { GridCoordinates } from "@/lib/grid";
 import {
-  IMAGE_HEIGHT,
-  IMAGE_WIDTH,
+  PHOTO_HEIGHT,
+  PHOTO_MARGIN_CELLS,
+  PHOTO_WIDTH,
   loadModel,
   scan,
 } from "@/scanning/scanning";
@@ -40,6 +41,8 @@ export function Scan({ playerId }: { playerId: string }) {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
           facingMode: { ideal: "environment" },
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
         },
         audio: false,
       });
@@ -69,8 +72,8 @@ export function Scan({ playerId }: { playerId: string }) {
   const onCameraReady = useCallback(
     (video: HTMLVideoElement, gridCoordinates: GridCoordinates) => {
       canvasRef.current = document.createElement("canvas");
-      canvasRef.current.width = IMAGE_WIDTH;
-      canvasRef.current.height = IMAGE_HEIGHT;
+      canvasRef.current.width = PHOTO_WIDTH;
+      canvasRef.current.height = PHOTO_HEIGHT;
 
       contextRef.current = canvasRef.current.getContext("2d");
       videoRef.current = video;
@@ -90,18 +93,21 @@ export function Scan({ playerId }: { playerId: string }) {
       return;
     }
 
-    const { left, top, width, height } = gridCoordinatesRef.current;
+    const { left, top, width, height, cellSize } = gridCoordinatesRef.current;
+    const margin = PHOTO_MARGIN_CELLS * cellSize;
+
+    contextRef.current.imageSmoothingQuality = "high";
 
     contextRef.current.drawImage(
       videoRef.current,
-      left,
-      top,
-      width,
-      height,
+      left - margin,
+      top - margin,
+      width + 2 * margin,
+      height + 2 * margin,
       0,
       0,
-      IMAGE_WIDTH,
-      IMAGE_HEIGHT,
+      PHOTO_WIDTH,
+      PHOTO_HEIGHT,
     );
 
     return await scan(canvasRef.current);

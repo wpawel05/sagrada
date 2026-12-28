@@ -1,6 +1,10 @@
 import { useRef, useEffect, useState, useMemo } from "react";
 import { CameraIcon } from "lucide-react";
-import { getGridCoordinates, type GridCoordinates } from "@/lib/grid";
+import {
+  getGridCoordinates,
+  PREVIEW_ZOOM,
+  type GridCoordinates,
+} from "@/lib/grid";
 import { GridOverlay } from "./grid-overlay";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
@@ -49,6 +53,7 @@ export function CameraPreview({
         className={cn("absolute inset-0 w-full h-full object-cover", {
           hidden: !isPlaying,
         })}
+        style={{ transform: `scale(${PREVIEW_ZOOM})` }}
         ref={videoRef}
         onCanPlay={() => {
           const video = videoRef.current;
@@ -72,7 +77,10 @@ export function CameraPreview({
         muted
         tabIndex={-1}
       />
-      <div className="absolute inset-0 w-full h-full pointer-events-none">
+      <div
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        style={{ transform: `scale(${PREVIEW_ZOOM})` }}
+      >
         {videoSize && gridCoordinates && (
           <GridOverlay
             key={`${videoSize.width}-${videoSize.height}`}

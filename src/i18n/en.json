@@ -47,6 +47,20 @@
     "playerName": "Name",
     "defaultPlayerName": "Player {{number}}",
     "newGame": "New game",
+    "createRoom": "Create a room for several phones",
+    "joinRoom": "Join",
+    "joinRoomLabel": "Got a room code? Join the shared leaderboard",
+    "room": "Room {{code}}",
+    "roomInvitation": "Sagrada – room {{code}}",
+    "invitePlayers": "Invite players",
+    "linkCopied": "Link copied",
+    "roomEmpty": "No scores yet. Show others the QR code or send the link, then add your boards.",
+    "roomNotFound": "There is no such room. Check the code – rooms disappear after 24 hours.",
+    "roomOffline": "Can't reach the room. Check your connection and try again.",
+    "roomSaveFailed": "The score could not be saved. Check your connection and try again.",
+    "addBoardToRoom": "Add your board",
+    "saveToRoom": "Save the score to room {{code}}",
+    "removeScore": "Remove score: {{name}}",
     "notFound": "Page not found",
     "notFoundDescription": "Sorry, the page you requested could not be found. Please check the address or return to the home page.",
     "notFoundHomePage": "Home page",
@@ -131,7 +145,7 @@
       },
       "offline": {
         "title": "Offline access",
-        "description": "All app features, including image recognition, run fully on your device. If you want to use it without internet connection, enable offline mode in the settings menu."
+        "description": "All app features, including image recognition, run fully on your device (only shared rooms need internet). If you want to use it without internet connection, enable offline mode in the settings menu."
       }
     },
     "getStarted": "Get started"

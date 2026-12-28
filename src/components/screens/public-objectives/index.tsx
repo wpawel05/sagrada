@@ -8,6 +8,7 @@ import { Header } from "@/components/layout/header";
 import { useTranslation } from "react-i18next";
 import { Actions } from "@/components/layout/actions";
 import { DisablableButtonLink } from "@/components/disablable-button-link";
+import { CreateRoomButton } from "./create-room-button";
 import { CheckIcon } from "lucide-react";
 
 export function PublicObjectives() {
@@ -52,6 +53,7 @@ export function PublicObjectives() {
           <CheckIcon />
           {t("continue")}
         </DisablableButtonLink>
+        <CreateRoomButton disabled={!isValid} />
       </Actions>
     </Page>
   );

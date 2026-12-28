@@ -47,6 +47,20 @@
     "playerName": "Imię",
     "defaultPlayerName": "Gracz {{number}}",
     "newGame": "Nowa gra",
+    "createRoom": "Utwórz pokój na kilka telefonów",
+    "joinRoom": "Dołącz",
+    "joinRoomLabel": "Masz kod pokoju? Dołącz do wspólnej tabeli",
+    "room": "Pokój {{code}}",
+    "roomInvitation": "Sagrada – pokój {{code}}",
+    "invitePlayers": "Zaproś graczy",
+    "linkCopied": "Skopiowano link",
+    "roomEmpty": "Nie ma jeszcze żadnych wyników. Pokaż innym kod QR albo wyślij link, a potem dodajcie swoje plansze.",
+    "roomNotFound": "Nie ma takiego pokoju. Sprawdź kod – pokoje znikają po 24 godzinach.",
+    "roomOffline": "Brak połączenia z pokojem. Sprawdź internet i spróbuj ponownie.",
+    "roomSaveFailed": "Nie udało się zapisać wyniku. Sprawdź internet i spróbuj ponownie.",
+    "addBoardToRoom": "Dodaj swoją planszę",
+    "saveToRoom": "Zapisz wynik w pokoju {{code}}",
+    "removeScore": "Usuń wynik: {{name}}",
     "notFound": "Nie znaleziono strony",
     "notFoundDescription": "Przepraszamy, strona, której szukasz, nie została znaleziona. Sprawdź adres lub wróć na stronę główną.",
     "notFoundHomePage": "Strona główna",
@@ -138,7 +152,7 @@
       },
       "offline": {
         "title": "Dostęp offline",
-        "description": "Wszystkie funkcje, w tym rozpoznawanie obrazu, działają w pełni na Twoim urządzeniu. Jeśli chcesz korzystać z aplikacji bez internetu, włącz tryb offline w menu ustawień."
+        "description": "Wszystkie funkcje, w tym rozpoznawanie obrazu, działają w pełni na Twoim urządzeniu (internetu wymagają tylko wspólne pokoje). Jeśli chcesz korzystać z aplikacji bez internetu, włącz tryb offline w menu ustawień."
       }
     },
     "getStarted": "Zaczynamy"

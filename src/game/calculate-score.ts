@@ -106,21 +106,27 @@ export function calculateLeaderboard({
         name: player.name!,
         score: total,
       };
-    })
-    .sort((a, b) => b.score - a.score);
+    });
 
+  return rankScores(leaderboard);
+}
+
+export function rankScores<T extends { name: string; score: number }>(
+  scores: T[],
+): (T & LeaderboardEntry)[] {
   let previousScore = Infinity;
   let previousRank = 0;
-  return leaderboard.map((player, index) => {
-    if (player.score < previousScore) {
-      previousScore = player.score;
-      previousRank = index + 1;
-    }
+  return [...scores]
+    .sort((a, b) => b.score - a.score)
+    .map((player, index) => {
+      if (player.score < previousScore) {
+        previousScore = player.score;
+        previousRank = index + 1;
+      }
 
-    return {
-      name: player.name,
-      score: player.score,
-      rank: previousRank,
-    };
-  });
+      return {
+        ...player,
+        rank: previousRank,
+      };
+    });
 }

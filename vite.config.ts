@@ -31,6 +31,10 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    // The rooms API, started with `npm run dev:api`
+    proxy: { "/api": "http://localhost:8787" },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

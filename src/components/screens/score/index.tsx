@@ -16,9 +16,11 @@ import { usePlayerScore } from "@/lib/scoring";
 import { Actions } from "@/components/layout/actions";
 import { CheckAnotherBoardButton } from "./check-another-board-button";
 import { LeaderboardButton } from "./leaderboard-button";
+import { SaveToRoomButton } from "./save-to-room-button";
 
 export function Score({ playerId }: { playerId: string }) {
   const board = useGameStore((state) => state.players[Number(playerId)]?.board);
+  const roomCode = useGameStore((state) => state.roomCode);
   const score = usePlayerScore(Number(playerId));
   const { t } = useTranslation();
   const [activeResultIndex, setActiveResultIndex] = useState<
@@ -72,8 +74,18 @@ export function Score({ playerId }: { playerId: string }) {
         </Item>
       </ul>
       <Actions>
-        <CheckAnotherBoardButton playerId={playerId} />
-        <LeaderboardButton playerId={playerId} />
+        {roomCode ? (
+          <SaveToRoomButton
+            playerId={playerId}
+            roomCode={roomCode}
+            score={total}
+          />
+        ) : (
+          <>
+            <CheckAnotherBoardButton playerId={playerId} />
+            <LeaderboardButton playerId={playerId} />
+          </>
+        )}
       </Actions>
     </Page>
   );

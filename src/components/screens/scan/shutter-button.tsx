@@ -22,7 +22,10 @@ export function ShutterButton({
     >
       <span className="flex size-full items-center justify-center rounded-full bg-foreground text-background transition-transform group-active:scale-90">
         {isBusy && (
-          <LoaderCircleIcon className="size-8 animate-spin" aria-hidden="true" />
+          <LoaderCircleIcon
+            className="size-8 animate-spin"
+            aria-hidden="true"
+          />
         )}
       </span>
     </button>

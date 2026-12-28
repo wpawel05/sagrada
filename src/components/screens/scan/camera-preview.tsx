@@ -68,6 +68,8 @@ export function CameraPreview({
           onEnded();
         }}
         disablePictureInPicture
+        playsInline
+        muted
         tabIndex={-1}
       />
       <div className="absolute inset-0 w-full h-full pointer-events-none">

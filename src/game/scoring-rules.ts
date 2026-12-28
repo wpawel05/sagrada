@@ -28,15 +28,17 @@ export function blankPenalty(board: Board): ScoringResult {
   };
 }
 
-export function sumColorFactory(color: Color): ScoringRule {
+// Sagrada Remastered: flat points per die, regardless of its value
+export function colorFocusFactory(color: Color): ScoringRule {
+  const scorePerDie = 3;
+
   return (board: Board) => {
     const mask = board.createMask(checkColor(color));
-    const numbers = board.diceAtMask(mask).map((dice) => dice?.value ?? 0);
-    const score = numbers.reduce((a, b) => a + b, 0);
+    const numDice = board.diceAtMask(mask).length;
 
     return {
-      score,
-      calculation: numbers.join(" + "),
+      score: numDice * scorePerDie,
+      calculation: `${numDice} ${times} ${scorePerDie}`,
       mask,
     };
   };

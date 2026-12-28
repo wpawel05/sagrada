@@ -10,6 +10,7 @@ import {
   CheckCircleIcon,
   UnplugIcon,
 } from "lucide-react";
+import { SettingsFooter } from "@/components/settings/settings-footer";
 import { FeatureHighlight } from "./feature-highlight";
 import { Trans, useTranslation } from "react-i18next";
 import { useGameStore } from "@/stores/game";
@@ -85,6 +86,10 @@ export function Home() {
           <Link to="/{-$locale}/objectives">{t("getStarted")}</Link>
         </Button>
       </Actions>
+
+      <footer className="text-center">
+        <SettingsFooter />
+      </footer>
     </Page>
   );
 }

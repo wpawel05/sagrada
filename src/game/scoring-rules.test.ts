@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Color } from "./types";
 import { Board } from "./types";
-import { blankPenalty, sumColorFactory } from "./scoring-rules";
+import { blankPenalty, colorFocusFactory } from "./scoring-rules";
 import { R, G, B, Y, P } from "./test-utils";
 
 describe("scoring rules", () => {
@@ -26,17 +26,17 @@ describe("scoring rules", () => {
     });
   });
 
-  describe("sum color", () => {
+  describe("color focus", () => {
     it.each([
-      ["red", 18],
-      ["green", 7],
-      ["blue", 8],
-      ["yellow", 20],
-      ["purple", 16],
+      ["red", 12],
+      ["green", 6],
+      ["blue", 9],
+      ["yellow", 15],
+      ["purple", 9],
     ] as [Color, number][])(
       "should return the correct %s score for a given board",
       (color, expectedScore) => {
-        const scoring = sumColorFactory(color)(board);
+        const scoring = colorFocusFactory(color)(board);
         expect(scoring.score).toBe(expectedScore);
       },
     );

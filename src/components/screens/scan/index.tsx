@@ -2,10 +2,11 @@
 import { Page } from "@/components/layout/page";
 import { Header } from "@/components/layout/header";
 import { Button } from "@/components/ui/button";
-import { CameraIcon, PencilIcon, ScanIcon } from "lucide-react";
+import { PencilIcon, ScanIcon } from "lucide-react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { CameraPreview } from "./camera-preview";
-import { useRef, useState, useEffect } from "react";
+import { ShutterButton } from "./shutter-button";
+import { useCallback, useRef, useState, useEffect } from "react";
 import type { GridCoordinates } from "@/lib/grid";
 import {
   IMAGE_HEIGHT,
@@ -26,6 +27,9 @@ const emptyBoard = Board.build(() => null);
 export function Scan({ playerId }: { playerId: string }) {
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [isDisabled, setIsDisabled] = useState(false);
+  const [isCameraReady, setIsCameraReady] = useState(false);
+  const [isCapturing, setIsCapturing] = useState(false);
+  const [hasFailed, setHasFailed] = useState(false);
 
   const navigate = useNavigate();
   const setPlayerBoard = useGameStore((state) => state.setPlayerBoard);
@@ -62,20 +66,19 @@ export function Scan({ playerId }: { playerId: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const gridCoordinatesRef = useRef<GridCoordinates | null>(null);
 
-  const onCameraReady = (
-    video: HTMLVideoElement,
-    gridCoordinates: GridCoordinates,
-  ) => {
-    canvasRef.current = document.createElement("canvas");
-    canvasRef.current.width = IMAGE_WIDTH;
-    canvasRef.current.height = IMAGE_HEIGHT;
+  const onCameraReady = useCallback(
+    (video: HTMLVideoElement, gridCoordinates: GridCoordinates) => {
+      canvasRef.current = document.createElement("canvas");
+      canvasRef.current.width = IMAGE_WIDTH;
+      canvasRef.current.height = IMAGE_HEIGHT;
 
-    contextRef.current = canvasRef.current.getContext("2d");
-    videoRef.current = video;
-    gridCoordinatesRef.current = gridCoordinates;
-
-    requestAnimationFrame(scanContinuously);
-  };
+      contextRef.current = canvasRef.current.getContext("2d");
+      videoRef.current = video;
+      gridCoordinatesRef.current = gridCoordinates;
+      setIsCameraReady(true);
+    },
+    [],
+  );
 
   const scanCurrentFrame = async () => {
     if (
@@ -104,33 +107,32 @@ export function Scan({ playerId }: { playerId: string }) {
     return await scan(canvasRef.current);
   };
 
-  const scanContinuously = async () => {
-    const result = await scanCurrentFrame();
+  const capture = async () => {
+    setIsCapturing(true);
+    setHasFailed(false);
+    // Freeze the preview on the captured frame
+    videoRef.current?.pause();
 
-    if (!result) {
-      return;
-    }
+    try {
+      // Let the busy state paint before inference blocks the main thread
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      const result = await scanCurrentFrame();
 
-    if (result.confidence >= 0.98 && !result.isEmpty) {
+      if (!result) {
+        throw new Error("Camera is not ready");
+      }
+
       setPlayerBoard(Number(playerId), result.board);
       navigate({
         to: "/{-$locale}/player/$id/review",
         params: { id: playerId },
       });
-    } else {
-      requestAnimationFrame(scanContinuously);
+    } catch (error) {
+      console.error(error);
+      setHasFailed(true);
+      setIsCapturing(false);
+      videoRef.current?.play();
     }
-  };
-
-  const manualCapture = async () => {
-    const result = await scanCurrentFrame();
-
-    if (!result) {
-      return;
-    }
-
-    setPlayerBoard(Number(playerId), result.board);
-    navigate({ to: "/{-$locale}/player/$id/review", params: { id: playerId } });
   };
 
   useEffect(
@@ -150,16 +152,27 @@ export function Scan({ playerId }: { playerId: string }) {
       <CameraPreview
         stream={stream}
         onPlay={onCameraReady}
-        onEnded={() => setStream(null)}
+        onEnded={() => {
+          setStream(null);
+          setIsCameraReady(false);
+        }}
       />
+      {stream && (
+        <ShutterButton
+          label={t(isCapturing ? "recognizing" : "capture")}
+          onClick={capture}
+          disabled={!isCameraReady}
+          isBusy={isCapturing}
+        />
+      )}
+      {hasFailed && (
+        <p role="alert" className="text-sm text-destructive text-center mb-4">
+          {t("captureFailed")}
+        </p>
+      )}
       <HelpText>{stream ? t("photoFramingTip") : t("cameraInfo")}</HelpText>
       <Actions>
-        {stream ? (
-          <Button variant="default" className="w-full" onClick={manualCapture}>
-            <CameraIcon className="w-4 h-4" />
-            {t("capture")}
-          </Button>
-        ) : (
+        {!stream && (
           <Button
             variant="default"
             className="w-full"

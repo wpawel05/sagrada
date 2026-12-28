@@ -1,4 +1,10 @@
-# Sagrada scoring assistant
+# Sagrada scoring assistant (Remastered)
+
+> Based on [hejmsdz/sagrada](https://github.com/hejmsdz/sagrada) by [Mikołaj Rozwadowski](https://mrozwadowski.com), used under the [MIT License](LICENSE).
+>
+> Changes in this version:
+> - private objectives score 3 points per die of the given color, as in Sagrada Remastered (the original sums the die values),
+> - the board is scanned only when you press the shutter button, instead of automatically.
 
 ## About
 
@@ -15,15 +21,20 @@ Image recognition is carried out by two convolutional neural networks (one for r
 
 ## See it live
 
-It's available on https://sagrada.mrozwadowski.com
+The original version is available on https://sagrada.mrozwadowski.com
 
 If you'd like to check how scanning works, but don't have the real game, you can try opening a photo of the board ([here](https://boardgamegeek.com/image/3505621/sagrada) [are](https://boardgamegeek.com/image/3521516/sagrada) [some](https://boardgamegeek.com/image/3674958/sagrada) [exampes](https://boardgamegeek.com/image/3576214/sagrada)) on your computer and scan the picture on the screen with your phone.
 
 ## Project setup
 
 ```sh
-git clone https://github.com/hejmsdz/sagrada
-cd sagrada
 npm install
 npm run dev
+```
+
+## Deployment (Cloudflare Workers)
+
+```sh
+npx wrangler login
+npm run deploy
 ```

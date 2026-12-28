@@ -5,7 +5,7 @@ import {
 } from "./public-objectives";
 import {
   blankPenalty,
-  sumColorFactory,
+  colorFocusFactory,
   type ScoringRule,
   type ScoringResult,
 } from "./scoring-rules";
@@ -49,7 +49,7 @@ export function calculateScore({
         color: privateObjective.toString(),
         ns: "scoringRules",
       }),
-      rule: sumColorFactory(privateObjective),
+      rule: colorFocusFactory(privateObjective),
     },
     ...publicObjectives.map((objective) => ({
       name: t(`${objective}.name`, { ns: "publicObjectives" }),

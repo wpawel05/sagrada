@@ -7,9 +7,11 @@
     "cameraPreview": "Podgląd kamery",
     "startScanning": "Rozpocznij skanowanie",
     "capture": "Zrób zdjęcie",
+    "recognizing": "Rozpoznawanie kostek...",
+    "captureFailed": "Nie udało się rozpoznać kostek. Sprawdź połączenie i spróbuj ponownie.",
     "enterManually": "Wprowadź ręcznie",
     "cameraInfo": "Aby zeskanować planszę, musisz zezwolić na dostęp do kamery. Przetwarzanie obrazu odbywa się na Twoim urządzeniu, zdjęcia nie są nigdzie wysyłane.",
-    "photoFramingTip": "Ustaw aparat poziomo nad planszą i wykadruj zdjęcie tak, żeby kostki znajdowały się dokładnie między liniami siatki.",
+    "photoFramingTip": "Ustaw aparat poziomo nad planszą i wykadruj zdjęcie tak, żeby kostki znajdowały się dokładnie między liniami siatki. Gdy wszystko będzie na miejscu, naciśnij okrągły przycisk.",
     "reviewScanningResults": "Sprawdź wyniki skanowania",
     "enterBoardManually": "Wprowadź planszę ręcznie",
     "emptyField": "Puste pole",
@@ -120,7 +122,7 @@
     "features": {
       "scan": {
         "title": "Skanowanie planszy",
-        "description": "Gdy tylko ustawisz aparat nad swoją ramką witrażu, wszystkie kostki zostaną automatycznie rozpoznane."
+        "description": "Ustaw aparat nad swoją ramką witrażu i zrób zdjęcie, a wszystkie kostki zostaną rozpoznane."
       },
       "review": {
         "title": "Sprawdź i edytuj",
@@ -158,6 +160,6 @@
       "offlineReady": "Aplikacja jest gotowa do pracy bez internetu. Dodaj ją do zakładek, aby mieć do niej łatwy dostęp.",
       "error": "Nie udało się zainstalować trybu offline. Spróbuj ponownie."
     },
-    "createdBy": "Wykonanie: <1>{{name}}</1>"
+    "basedOn": "Na podstawie projektu <1>{{project}}</1>, którego autorem jest <3>{{name}}</3>."
   }
 }

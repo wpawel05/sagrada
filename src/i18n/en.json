@@ -6,10 +6,12 @@
     "scanYourWindowFrame": "Scan your window frame",
     "cameraPreview": "Camera preview",
     "startScanning": "Start scanning",
-    "capture": "Capture",
+    "capture": "Take a photo",
+    "recognizing": "Recognizing dice...",
+    "captureFailed": "The dice could not be recognized. Check your connection and try again.",
     "enterManually": "Enter manually",
     "cameraInfo": "To scan the board, you'll need to allow access to your camera. Everything is processed locally on your device, no photos are sent anywhere.",
-    "photoFramingTip": "Place your camera directly above the board and align the photo so that each die fits between the grid lines.",
+    "photoFramingTip": "Place your camera directly above the board and align the photo so that each die fits between the grid lines. Once everything is in place, press the round button.",
     "reviewScanningResults": "Review your board",
     "enterBoardManually": "Enter your board",
     "emptyField": "Empty field",
@@ -113,7 +115,7 @@
     "features": {
       "scan": {
         "title": "Scan your window frame",
-        "description": "As soon as you point the camera at your board, all dice will be identified automatically."
+        "description": "Line up the camera with your board and take a photo, and all dice will be identified."
       },
       "review": {
         "title": "Review and edit",
@@ -151,6 +153,6 @@
       "light": "Light",
       "dark": "Dark"
     },
-    "createdBy": "Created by <1>{{name}}</1>"
+    "basedOn": "Based on <1>{{project}}</1> by <3>{{name}}</3>."
   }
 }

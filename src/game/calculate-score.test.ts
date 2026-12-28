@@ -4,7 +4,7 @@ import { Board } from "./types";
 import { R, G, B, Y, P } from "./test-utils";
 
 describe("calculateScore", () => {
-  it("should calculate the score for an example from the rulebook", () => {
+  it("should calculate the score with Remastered private objectives", () => {
     const board = new Board([
       [null, G(4), R(2), Y(5), P(6)],
       [R(3), B(1), null, G(1), Y(2)],
@@ -21,7 +21,7 @@ describe("calculateScore", () => {
       t: (key: string) => key,
     });
 
-    expect(score.total).toEqual(40);
+    expect(score.total).toEqual(32);
     expect(score.results).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
@@ -38,7 +38,7 @@ describe("calculateScore", () => {
         }),
         expect.objectContaining({
           name: "privateObjective",
-          score: 17,
+          score: 9,
         }),
         expect.objectContaining({
           name: "blankPenalty",

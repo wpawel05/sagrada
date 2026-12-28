@@ -7,7 +7,7 @@ type ModelType = {
 };
 let modelPromise: Promise<ModelType> | null = null;
 
-export const loadModel = async () => {
+export const loadModel = (): Promise<ModelType> => {
   if (modelPromise) {
     return modelPromise;
   }
@@ -17,6 +17,13 @@ export const loadModel = async () => {
       tf.loadLayersModel(path),
     ),
   ).then(([colorsModel, numbersModel]) => ({ colorsModel, numbersModel }));
+
+  // Allow a retry after a failed download
+  modelPromise.catch(() => {
+    modelPromise = null;
+  });
+
+  return modelPromise;
 };
 
 const IMAGE_SIZE = 32;
@@ -47,10 +54,7 @@ const getImageSlices = (image: tf.Tensor3D) =>
 export const scan = async (
   image: Parameters<typeof tf.browser.fromPixels>[0],
 ) => {
-  if (!modelPromise) {
-    throw new Error("Load model first!");
-  }
-  const models = await modelPromise;
+  const models = await loadModel();
 
   const { colors, numbers } = tf.tidy(() => {
     const inputImage = tf.browser.fromPixels(image);

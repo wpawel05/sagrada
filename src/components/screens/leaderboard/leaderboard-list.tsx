@@ -3,12 +3,15 @@ import {
   Item,
   ItemActions,
   ItemContent,
+  ItemDescription,
   ItemMedia,
   ItemTitle,
 } from "@/components/ui/item";
 import { RankBadge } from "./rank-badge";
 
-export function LeaderboardList<T extends LeaderboardEntry>({
+export function LeaderboardList<
+  T extends LeaderboardEntry & { description?: string },
+>({
   entries,
   getKey,
   renderAction,
@@ -27,6 +30,9 @@ export function LeaderboardList<T extends LeaderboardEntry>({
             </ItemMedia>
             <ItemContent>
               <ItemTitle>{entry.name}</ItemTitle>
+              {entry.description && (
+                <ItemDescription>{entry.description}</ItemDescription>
+              )}
             </ItemContent>
             <ItemActions>
               {entry.score}

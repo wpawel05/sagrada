@@ -21,6 +21,7 @@ import { SaveToRoomButton } from "./save-to-room-button";
 export function Score({ playerId }: { playerId: string }) {
   const board = useGameStore((state) => state.players[Number(playerId)]?.board);
   const roomCode = useGameStore((state) => state.roomCode);
+  const roomGameId = useGameStore((state) => state.roomGameId);
   const score = usePlayerScore(Number(playerId));
   const { t } = useTranslation();
   const [activeResultIndex, setActiveResultIndex] = useState<
@@ -74,10 +75,11 @@ export function Score({ playerId }: { playerId: string }) {
         </Item>
       </ul>
       <Actions>
-        {roomCode ? (
+        {roomCode && roomGameId ? (
           <SaveToRoomButton
             playerId={playerId}
             roomCode={roomCode}
+            gameId={roomGameId}
             score={total}
           />
         ) : (

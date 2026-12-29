@@ -11,6 +11,7 @@ import {
   UnplugIcon,
 } from "lucide-react";
 import { SettingsFooter } from "@/components/settings/settings-footer";
+import { MyRooms } from "./my-rooms";
 import { JoinRoomForm } from "./join-room-form";
 import { FeatureHighlight } from "./feature-highlight";
 import { Trans, useTranslation } from "react-i18next";
@@ -61,6 +62,8 @@ export function Home() {
           ...
         </Trans>
       </p>
+
+      <MyRooms />
 
       <h2 className="text-xl font-semibold mb-4">{t("howDoesItWork")}</h2>
       <ul className="space-y-4 mb-6">

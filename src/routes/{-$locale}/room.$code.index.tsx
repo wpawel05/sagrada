@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Room } from "@/components/screens/room";
 import { normalizeRoomCode } from "@/lib/rooms";
 
-export const Route = createFileRoute("/{-$locale}/room/$code")({
+export const Route = createFileRoute("/{-$locale}/room/$code/")({
   component: RouteComponent,
 });
 

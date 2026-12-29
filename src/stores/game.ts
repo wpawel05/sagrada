@@ -6,12 +6,13 @@ import { create } from "zustand";
 type GameState = {
   publicObjectives: PublicObjectiveName[];
   roomCode?: string;
+  roomGameId?: string;
   players: {
     name?: string;
     board?: Board;
     privateObjective?: Color;
     favorTokens?: number;
-    roomEntryId?: string;
+    roomPlayerId?: string;
   }[];
   togglePublicObjective: (
     objectiveName: PublicObjectiveName,
@@ -29,9 +30,13 @@ type GameState = {
   decrementFavorTokens: (playerId: number) => void;
   setPlayerName: (playerId: number, name: string) => void;
   addPlayer: () => number;
-  joinRoom: (code: string, publicObjectives: PublicObjectiveName[]) => void;
+  joinRoomGame: (
+    code: string,
+    gameId: string | undefined,
+    publicObjectives: PublicObjectiveName[],
+  ) => void;
   nextRoomPlayer: () => number;
-  markPlayerSaved: (playerId: number, roomEntryId: string) => void;
+  markPlayerSaved: (playerId: number, roomPlayerId: string) => void;
   resetStore: () => void;
 };
 
@@ -114,23 +119,29 @@ export const useGameStore = create<GameState>()((set, get) => ({
 
     return newPlayerId;
   },
-  joinRoom: (code, publicObjectives) => {
-    if (get().roomCode !== code) {
-      set({ roomCode: code, publicObjectives, players: [{}] });
+  joinRoomGame: (code, gameId, publicObjectives) => {
+    if (get().roomCode !== code || get().roomGameId !== gameId) {
+      set({
+        roomCode: code,
+        roomGameId: gameId,
+        publicObjectives,
+        players: [{}],
+      });
     }
   },
   nextRoomPlayer: () => {
     const lastPlayerId = get().players.length - 1;
-    const isLastSaved = Boolean(get().players[lastPlayerId]?.roomEntryId);
+    const isLastSaved = Boolean(get().players[lastPlayerId]?.roomPlayerId);
 
     return isLastSaved ? get().addPlayer() : lastPlayerId;
   },
-  markPlayerSaved: (playerId, roomEntryId) => {
-    set(updatePlayer(playerId, () => ({ roomEntryId })));
+  markPlayerSaved: (playerId, roomPlayerId) => {
+    set(updatePlayer(playerId, () => ({ roomPlayerId })));
   },
   resetStore: () => {
     set({
       roomCode: undefined,
+      roomGameId: undefined,
       publicObjectives: [],
       players: [{}],
     });

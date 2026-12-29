@@ -21,7 +21,9 @@ export function LanguageSettings() {
       mostSpecificMatch.routeId === "__root__" ||
       mostSpecificMatch.routeId === "/{-$locale}/"
         ? "/{-$locale}"
-        : mostSpecificMatch.routeId;
+        : mostSpecificMatch.routeId === "/{-$locale}/room/$code/"
+          ? "/{-$locale}/room/$code"
+          : mostSpecificMatch.routeId;
 
     navigate({
       to: targetRoute,

@@ -6,7 +6,7 @@
 > - private objectives score 3 points per die of the given color, as in Sagrada Remastered (the original sums the die values),
 > - the board is scanned only when you press the shutter button, instead of automatically,
 > - recognition tolerates imprecise framing and corrects the white balance,
-> - players can share a live leaderboard between phones by joining a room with a code.
+> - players can join a room with a code to share scores between phones and keep rankings across many games.
 
 ## About
 

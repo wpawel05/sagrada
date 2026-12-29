@@ -19,12 +19,10 @@ export function PlayerNameDialogTrigger({
   playerId,
   children,
   onSubmit,
-  defaultName,
 }: {
   playerId: string;
   children: React.ReactNode;
   onSubmit: () => void;
-  defaultName?: string;
 }) {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation();
@@ -45,7 +43,6 @@ export function PlayerNameDialogTrigger({
   );
   const [name, setName] = useState(
     currentPlayerName ??
-      defaultName ??
       t("defaultPlayerName", {
         number: Number(playerId) + 1,
       }),

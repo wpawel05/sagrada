@@ -1,7 +1,4 @@
-import publicObjectives, {
-  publicObjectiveNames,
-} from "@/game/public-objectives";
-import { PublicObjectiveItem } from "./public-objective-item";
+import { ObjectivesGrid } from "./objectives-grid";
 import { REQUIRED_PUBLIC_OBJECTIVES, useGameStore } from "@/stores/game";
 import { Page } from "@/components/layout/page";
 import { Header } from "@/components/layout/header";
@@ -24,21 +21,10 @@ export function PublicObjectives() {
   return (
     <Page>
       <Header>{t("selectPublicObjectives")}</Header>
-      <div
-        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-4"
-        role="group"
-      >
-        {publicObjectiveNames.map((name) => (
-          <PublicObjectiveItem
-            key={name}
-            name={t(`${name}.name`, { ns: "publicObjectives" })}
-            description={t(`${name}.description`, { ns: "publicObjectives" })}
-            illustration={publicObjectives[name].illustration}
-            checked={selectedObjectives.includes(name)}
-            onChange={(isSelected) => togglePublicObjective(name, isSelected)}
-          />
-        ))}
-      </div>
+      <ObjectivesGrid
+        selected={selectedObjectives}
+        onToggle={togglePublicObjective}
+      />
       <Actions>
         <DisablableButtonLink
           variant="default"
